@@ -1,0 +1,21 @@
+{
+    "name": "os-lab4-filesystem",
+    "version": "1.0.0",
+    "description": "File system driver implementation for OS Lab #4",
+    "type": "module",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node src/test.js"
+    },
+    "keywords": [
+        "filesystem",
+        "os",
+        "lab"
+    ],
+    "author": "",
+    "license": "ISC",
+    "engines": {
+        "node": ">=12.0.0"
+    }
+}
