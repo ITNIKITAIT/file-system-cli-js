@@ -1,6 +1,6 @@
 # File System
 
-Complete implementation of an in-memory file system driver with support for hard links and sparse files.
+Complete implementation of an in-memory file system driver with support for directories, symbolic links, hard links, and sparse files.
 
 ## Project Structure
 
@@ -14,6 +14,7 @@ src/
 └── fs/
     ├── FileSystem.js        # Main file system class
     ├── BlockManager.js      # Block management
+    ├── PathResolver.js      # Path resolution logic
     └── Commands.js          # CLI command handler
 ```
 
@@ -30,74 +31,67 @@ node src/main.js
 npm test
 ```
 
+## Features
+
+- **Directories**: Support for nested directories, `.` and `..` navigation.
+- **Symbolic Links**: Support for soft links pointing to files or directories.
+- **Hard Links**: Support for multiple filenames pointing to the same inode.
+- **Sparse Files**: Efficient storage for files with gaps.
+- **Path Resolution**: Absolute and relative path navigation.
+
 ## Available Commands
 
 - `mkfs <n>` - Initialize filesystem with n inodes
-- `stat <name>` - Show file information
-- `ls` - List all files
-- `create <name>` - Create a regular file
-- `open <name>` - Open a file
+- `stat <pathname>` - Show file/directory information
+- `ls [pathname]` - List directory content
+- `cd <pathname>` - Change current working directory
+- `mkdir <pathname>` - Create a new directory
+- `rmdir <pathname>` - Remove an empty directory
+- `create <pathname>` - Create a regular file
+- `symlink <target> <pathname>` - Create a symbolic link
+- `open <pathname>` - Open a file
 - `close <fd>` - Close a file
 - `seek <fd> <offset>` - Set file position
 - `read <fd> <size>` - Read data from file
 - `write <fd> <size>` - Write data to file (then enter data)
-- `link <name1> <name2>` - Create hard link
-- `unlink <name>` - Remove link
-- `truncate <name> <size>` - Change file size
+- `link <pathname1> <pathname2>` - Create hard link
+- `unlink <pathname>` - Remove hard link (or symlink)
+- `truncate <pathname> <size>` - Change file size
 - `help` - Show list of commands
 - `exit` / `quit` - Exit the program
 
 ## Usage Example
 
 ```
-> mkfs 10
-FS initialized with 10 inodes
+> mkfs 20
+FS initialized with 20 inodes
 
-> create test.txt
-File created: test.txt (inode=0)
+> mkdir documents
+Directory created: documents
 
-> open test.txt
-fd = 0
+> cd documents
 
-> write 0 5
-Enter data: Hello
-Written 5 bytes
+> create note.txt
+File created: note.txt (inode=2)
 
-> seek 0 0
-Position set to 0
+> write 0 12
+Enter data: Hello World!
+Written 12 bytes
 
-> read 0 5
-Hello
+> cd ..
 
-> stat test.txt
-id=0, type=regular, nlink=1, size=5, nblocks=1
-
-> link test.txt copy.txt
-Link created: copy.txt -> inode 0
+> symlink documents/note.txt linkToNote
+Symlink created: linkToNote -> documents/note.txt
 
 > ls
-test.txt => regular, 0
-copy.txt => regular, 0
+. => directory, 0
+.. => directory, 0
+documents => directory, 1
+linkToNote => symlink, 3 -> documents/note.txt
 
-> stat test.txt
-id=0, type=regular, nlink=2, size=5, nblocks=1
-
-> unlink test.txt
-Unlinked: test.txt
-
-> ls
-copy.txt => regular, 0
-
-> truncate copy.txt 256
-Size changed to 256 bytes
-
-> stat copy.txt
-id=0, type=regular, nlink=1, size=256, nblocks=1
-
-> close 0
-fd 0 closed
-
-> exit
+> cat linkToNote
+(using read/open)
+Hello World!
 ```
 
 ## Requirements

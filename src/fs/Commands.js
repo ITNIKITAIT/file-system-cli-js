@@ -67,27 +67,59 @@ export class Commands {
 
       case "stat":
         if (args.length !== 1) {
-          console.log("Usage: stat <name>");
+          console.log("Usage: stat <pathname>");
           return;
         }
         this.fs.stat(args[0]);
         break;
 
       case "ls":
-        this.fs.ls();
+        this.fs.ls(args.length > 0 ? args[0] : ".");
         break;
 
       case "create":
         if (args.length !== 1) {
-          console.log("Usage: create <name>");
+          console.log("Usage: create <pathname>");
           return;
         }
         this.fs.create(args[0]);
         break;
 
+      case "mkdir":
+        if (args.length !== 1) {
+          console.log("Usage: mkdir <pathname>");
+          return;
+        }
+        this.fs.mkdir(args[0]);
+        break;
+
+      case "rmdir":
+        if (args.length !== 1) {
+          console.log("Usage: rmdir <pathname>");
+          return;
+        }
+        this.fs.rmdir(args[0]);
+        break;
+
+      case "cd":
+        if (args.length !== 1) {
+          console.log("Usage: cd <pathname>");
+          return;
+        }
+        this.fs.cd(args[0]);
+        break;
+
+      case "symlink":
+        if (args.length !== 2) {
+          console.log("Usage: symlink <target> <pathname>");
+          return;
+        }
+        this.fs.symlink(args[0], args[1]);
+        break;
+
       case "open":
         if (args.length !== 1) {
-          console.log("Usage: open <name>");
+          console.log("Usage: open <pathname>");
           return;
         }
         this.fs.open(args[0]);
@@ -155,7 +187,7 @@ export class Commands {
 
       case "link":
         if (args.length !== 2) {
-          console.log("Usage: link <name1> <name2>");
+          console.log("Usage: link <pathname1> <pathname2>");
           return;
         }
         this.fs.link(args[0], args[1]);
@@ -163,7 +195,7 @@ export class Commands {
 
       case "unlink":
         if (args.length !== 1) {
-          console.log("Usage: unlink <name>");
+          console.log("Usage: unlink <pathname>");
           return;
         }
         this.fs.unlink(args[0]);
@@ -171,7 +203,7 @@ export class Commands {
 
       case "truncate":
         if (args.length !== 2) {
-          console.log("Usage: truncate <name> <size>");
+          console.log("Usage: truncate <pathname> <size>");
           return;
         }
         const truncateSize = parseInt(args[1], 10);
@@ -200,20 +232,24 @@ export class Commands {
   showHelp() {
     console.log("Available commands:");
     console.log(
-      "  mkfs <n>              - Initialize filesystem with n inodes"
+      "  mkfs <n>                  - Initialize filesystem with n inodes"
     );
-    console.log("  stat <name>           - Show file information");
-    console.log("  ls                    - List all files");
-    console.log("  create <name>         - Create a regular file");
-    console.log("  open <name>           - Open a file");
-    console.log("  close <fd>            - Close a file");
-    console.log("  seek <fd> <offset>    - Set file position");
-    console.log("  read <fd> <size>      - Read data from file");
-    console.log("  write <fd> <size>     - Write data to file");
-    console.log("  link <name1> <name2>  - Create hard link");
-    console.log("  unlink <name>         - Remove hard link");
-    console.log("  truncate <name> <size> - Change file size");
-    console.log("  help                  - Show this help");
-    console.log("  exit/quit             - Exit the program");
+    console.log("  stat <pathname>           - Show file information");
+    console.log("  ls [pathname]             - List directory content");
+    console.log("  cd <pathname>             - Change directory");
+    console.log("  mkdir <pathname>          - Create directory");
+    console.log("  rmdir <pathname>          - Remove empty directory");
+    console.log("  symlink <target> <path>   - Create symbolic link");
+    console.log("  create <pathname>         - Create a regular file");
+    console.log("  open <pathname>           - Open a file");
+    console.log("  close <fd>                - Close a file");
+    console.log("  seek <fd> <offset>        - Set file position");
+    console.log("  read <fd> <size>          - Read data from file");
+    console.log("  write <fd> <size>         - Write data to file");
+    console.log("  link <path1> <path2>      - Create hard link");
+    console.log("  unlink <pathname>         - Remove hard link");
+    console.log("  truncate <path> <size>    - Change file size");
+    console.log("  help                      - Show this help");
+    console.log("  exit/quit                 - Exit the program");
   }
 }
